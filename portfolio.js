@@ -88,13 +88,15 @@ work.forEach((p,i)=>{
  el.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;moved=false;
   if(document.body.classList.contains('grid'))return;
-  start={x:e.clientX,y:e.clientY,dx:offset('--dx'),dy:offset('--dy')};
+  start={x:e.clientX,y:e.clientY,dx:offset('--dx'),dy:offset('--dy'),touch:e.pointerType==='touch'};
   el.setPointerCapture(e.pointerId);
  };
  el.onpointermove=e=>{
   if(!start||!e.isPrimary)return;
   const x=e.clientX-start.x,y=e.clientY-start.y;
   if(!moved&&Math.hypot(x,y)<6)return;
+  // Let a vertical swipe scroll the page even when it starts over a cover.
+  if(!moved&&start.touch&&Math.abs(y)>=Math.abs(x)){start=null;moved=true;return}
   if(!moved){moved=true;el.style.zIndex=++z;el.classList.add('moving')}
   const dx=Math.min(table.clientWidth-el.offsetWidth-el.offsetLeft,Math.max(-el.offsetLeft,start.dx+x)),dy=Math.min(table.clientHeight-el.offsetHeight-el.offsetTop,Math.max(-el.offsetTop,start.dy+y));
   el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');
@@ -110,6 +112,91 @@ function mode(grid){
  $('#desk').setAttribute('aria-pressed',String(!grid));$('#list').setAttribute('aria-pressed',String(grid));
 }
 $('#desk').onclick=()=>mode(false);$('#list').onclick=()=>mode(true);
+setupNotes();
+function setupNotes(){
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const projectIndex=key=>work.findIndex(project=>project.style===key);
+ document.querySelectorAll('[data-work]').forEach(button=>{
+  button.onclick=()=>show(projectIndex(button.dataset.work));
+ });
+
+ // Give the slider control as soon as someone touches it or tabs to it.
+ const input=$('#reveal'),comparison=$('.comparison');
+ let manual=false,pending=false;
+ function split(value){
+  input.value=value;
+  comparison.style.setProperty('--split',value+'%');
+  input.setAttribute('aria-valuetext','线稿 '+value+'%，完稿 '+(100-value)+'%');
+ }
+ function scrollReveal(){
+  pending=false;
+  if(manual||reduced.matches)return;
+  const rect=comparison.getBoundingClientRect();
+  const y=(rect.top+rect.height/2)/innerHeight;
+  const progress=Math.max(0,Math.min(1,(.88-y)/.56));
+  const value=Math.round(80-49*progress);
+  if(input.valueAsNumber!==value)split(value);
+ }
+ function requestReveal(){
+  if(!pending&&!manual&&!reduced.matches){
+   pending=true;requestAnimationFrame(scrollReveal);
+  }
+ }
+ input.onfocus=()=>{manual=true};
+ input.oninput=()=>{manual=true;split(input.valueAsNumber)};
+ window.addEventListener('scroll',requestReveal,{passive:true});
+ window.addEventListener('resize',requestReveal);
+ requestReveal();
+
+ const names=['子鼠','丑牛','寅虎','卯兔','辰龙','巳蛇','午马','未羊','申猴','酉鸡','戌狗','亥猪'];
+ const strip=$('#prints'),prev=$('#previous-prints'),next=$('#next-prints'),thumb=$('.track span');
+ function viewPrint(i){
+  lastWork=projectIndex('palace');
+  $('#pageNo').textContent=num(i+1)+' / '+names.length;
+  content.innerHTML='<div class="print-view"><h2 id="heading" tabindex="-1">'+names[i]+'</h2>'+
+   '<div class="print-preview"><button type="button" aria-label="上一张生肖插画">←</button>'+
+   picture('X'+(170-i),'圆明园 · '+names[i])+
+   '<button type="button" aria-label="下一张生肖插画">→</button></div>'+
+   '<button type="button" class="more-work">看完整系列 <span aria-hidden="true">↗</span></button></div>';
+  $('.print-preview button:first-child').onclick=()=>viewPrint((i+names.length-1)%names.length);
+  $('.print-preview button:last-child').onclick=()=>viewPrint((i+1)%names.length);
+  $('.print-view .more-work').onclick=()=>show(projectIndex('palace'));
+  openSheet();
+  $('#heading').focus({preventScroll:true});
+ }
+ content.addEventListener('keydown',e=>{
+  if(!$('.print-preview'))return;
+  if(e.key==='ArrowRight')$('.print-preview button:last-child').click();
+  if(e.key==='ArrowLeft')$('.print-preview button:first-child').click();
+ });
+ names.forEach((name,i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='print';
+  button.setAttribute('aria-label','放大查看'+name);
+  const img=document.createElement('img');
+  img.width=218;img.height=309;img.alt=name;img.loading='lazy';img.draggable=false;
+  img.src=art['X'+(170-i)];
+  button.append(img);button.onclick=()=>viewPrint(i);strip.append(button);
+ });
+ function updateStrip(){
+  const max=strip.scrollWidth-strip.clientWidth;
+  const offset=Math.max(0,Math.min(max,strip.scrollLeft));
+  prev.disabled=offset<2;next.disabled=offset>max-2;
+  thumb.style.width=(100*strip.clientWidth/strip.scrollWidth)+'%';
+  thumb.style.transform='translateX('+(100*offset/strip.clientWidth)+'%)';
+ }
+ function turn(direction){
+  const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft;
+  const available=strip.clientWidth-2*parseFloat(getComputedStyle(strip).paddingLeft);
+  const count=Math.max(1,Math.floor(available/step));
+  strip.scrollBy({left:direction*step*count,behavior:reduced.matches?'auto':'smooth'});
+ }
+ prev.onclick=()=>turn(-1);
+ next.onclick=()=>turn(1);
+ strip.addEventListener('scroll',updateStrip,{passive:true});
+ window.addEventListener('resize',updateStrip);
+ updateStrip();
+}
 $('#year').textContent=new Date().getFullYear();
 $('#surprise').onclick=()=>{
  const choices=work.map((_,i)=>i).filter(i=>i!==lastWork);

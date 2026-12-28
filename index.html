@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>吴桐煜 · 视觉设计与插画 | 作品试排</title>
-<link rel="stylesheet" href="styles.css?v=2"></head>
+<link rel="stylesheet" href="styles.css?v=3"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="bird" clipPathUnits="objectBoundingBox"><path transform="scale(.00154083 .00117647)" d="M133 329Q132 315 144 302 Q153 250 202 253 Q212 244 220 241 Q234 215 258 213 C272 159 348 155 362 210 L390 220 Q419 202 425 238 Q468 231 494 265 Q516 285 505 319 Q508 347 501 361 Q528 425 459 443 L455 470 Q495 513 460 507 L419 485 Q378 537 311 506 Q284 519 258 506 L228 529 Q200 542 216 500 Q194 479 195 448 L188 438 Q130 424 141 363 Q132 339 133 329Z"/></clipPath></defs></svg>
-<div class="shell" id="top">
+<main id="top">
+<div class="shell">
 <header><div class="brand">
 <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="M24 16C33-10 52 6 32 21C59 19 48 43 29 30C39 55 9 51 19 30C-4 43-5 16 15 21C-4 6 17-9 24 16Z"/><circle cx="23" cy="23" r="5.6" fill="var(--bg)"/></svg>
 Tongyu Wu</div>
@@ -12,7 +13,7 @@ Tongyu Wu</div>
 <button id="desk" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7 11 3 13 7M6 16 3 17 1 8 3 7M9 6 18 8 16 18 7 16Z"/></svg>拼贴</button>
 <button id="list" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 2H9V9H2ZM11 2H18V9H11ZM2 11H9V18H2ZM11 11H18V18H11Z"/></svg>目录</button></nav>
 <button class="ref" id="ideas">设计参考 <i>↗</i></button></header>
-<main><div class="table" id="table">
+<div class="stage"><div class="table" id="table">
 <div class="identity">
 <h1>吴桐煜</h1>
 <svg class="signature" aria-hidden="true" viewBox="0 0 385 128" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
@@ -23,9 +24,76 @@ Tongyu Wu</div>
 </div>
 <svg class="spark" viewBox="0 0 65 61" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" aria-hidden="true"><path d="m3 30 56 0M30 3l1 53M9 9l43 42M10 53 50 7"/></svg>
 <svg class="curl" viewBox="0 0 145 62" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" aria-hidden="true"><path d="M4 52C31 55 62 32 63 20C63 4 38 14 45 30C54 54 112 33 137 6L116 11M137 6l-6 22"/></svg>
-</div></main>
-<div class="work-tools"><span class="count">SELECTED / 07</span><span class="note"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 2 8 21 12 14 20 11Z"/></svg>拖动可重排，点击看项目</span><button id="reset"><b>↺</b>复位</button></div>
+</div></div>
+<div class="work-tools">
+  <span class="count">SELECTED / 07</span>
+  <a href="#notes" class="flip">往下翻
+    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 3C19 1 25 13 17 13S15 3 20 9Q25 15 19 28M11 19L19 29 29 21"/>
+    </svg>
+  </a>
+  <span class="note"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 2 8 21 12 14 20 11Z"/></svg>拖动可重排，点击看项目</span>
+  <button id="reset"><b>↺</b>复位</button>
 </div>
+</div>
+<section class="notebook" id="notes" aria-labelledby="notes-title">
+  <div class="paper-width">
+    <div class="notes-heading">
+      <h2 id="notes-title">创作手记
+        <svg viewBox="0 0 240 115" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 48Q32 15 43 19C51 23 17 78 14 91 28 61 50 15 56 21 60 25 49 83 62 86 68 66 91 16 105 11 116 9 104 26 96 33M82 78C86 62 107 47 112 57 122 76 81 99 82 78M105 53C99 72 121 68 144 46L160 18C140 44 116 99 141 82L169 59"/>
+          <path d="M125 46Q153 39 188 36M159 74Q188 63 183 56C177 44 145 83 165 85 179 88 203 60 210 49 197 60 213 78 196 84 189 87 185 81 198 77L230 63M40 106Q109 90 202 97L168 101"/>
+        </svg>
+      </h2>
+      <nav aria-label="手记索引">
+        <a href="#process"><span>01</span> 线稿与上色</a>
+        <a href="#zodiac"><span>02</span> 十二兽首</a>
+      </nav>
+    </div>
+    <article class="process" id="process" aria-labelledby="process-title">
+      <div class="proof">
+        <div class="comparison">
+          <img src="assets/baby.jpg" loading="lazy" width="1365" height="764" alt="FUTURE BABY 黄色背景的彩色完稿">
+          <img class="line-art" src="assets/draft2.jpg" loading="lazy" width="566" height="316" alt="同一幅插画的黑白线稿">
+          <span class="divider" aria-hidden="true">
+            <svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+              <path d="M17 16L10 23 17 30M29 16L36 23 29 30"/>
+            </svg>
+          </span>
+          <input id="reveal" type="range" min="0" max="100" value="45" aria-label="调整线稿和完稿的分界位置" aria-valuetext="线稿 45%，完稿 55%">
+        </div>
+      </div>
+      <div class="process-copy">
+        <p class="folio">01 <i></i> 插画过程</p>
+        <h3 id="process-title" lang="en">FUTURE<br> BABY<svg viewBox="0 0 80 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M41 3L45 34 75 19 53 43 76 59 48 53 43 81 35 54 5 69 27 45 4 29 33 35Z"/></svg></h3>
+        <p class="process-text">机车冲出粉色烟雾，怪兽搭上了顺风车。拖动蓝色滑块，看看上色前的样子。</p>
+        <button class="more-work" type="button" data-work="baby">看完整创作过程 <span aria-hidden="true">↗</span></button>
+      </div>
+    </article>
+  </div>
+  <article id="zodiac" aria-labelledby="zodiac-title">
+    <div class="paper-width zodiac-heading">
+      <div>
+        <p class="folio">02 <i></i> 系列插画</p>
+        <h3 id="zodiac-title">圆明园<span class="title-dot">·</span>十二兽首</h3>
+      </div>
+      <div class="strip-nav">
+        <button type="button" aria-label="上一组生肖插画" aria-controls="prints" id="previous-prints" disabled>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true"><path d="M27 16H5M15 6L5 16 15 26"/></svg>
+        </button>
+        <button type="button" aria-label="下一组生肖插画" aria-controls="prints" id="next-prints">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true"><path d="M5 16H27M17 6L27 16 17 26"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="prints" id="prints" aria-label="十二生肖插画" role="group"></div>
+    <div class="paper-width strip-info">
+      <div class="track" aria-hidden="true"><span></span></div>
+      <button class="more-work" type="button" data-work="palace">看完整系列 <span aria-hidden="true">↗</span></button>
+    </div>
+  </article>
+</section>
+</main>
 <footer id="footer" aria-label="作品集页脚">
   <div class="farewell">
     <h2 class="thanks" lang="en">
@@ -109,4 +177,4 @@ Tongyu Wu</div>
   </div>
 </footer>
 <dialog aria-labelledby="heading"><div class="bar"><button class="back">← 返回</button><span class="mono" id="pageNo"></span><button class="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
-<script src="portfolio.js?v=2"></script></body></html>
+<script src="portfolio.js?v=3"></script></body></html>
