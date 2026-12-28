@@ -68,8 +68,9 @@ const work=[
 ];
 const table=$('#table'),modal=$('dialog'),content=$('#content');
 const num=n=>String(n).padStart(2,'0');
-let z=1;
+let z=1,lastWork=-1;
 function show(i){
+ lastWork=i;
  const p=work[i],next=(i+1)%work.length;
  $('#pageNo').textContent=num(i+1)+' / '+num(work.length);
  content.innerHTML='<div class="eyebrow">'+p.kind+'　·　原作第 '+p.pg+' 页</div><h2 id="heading">'+p.title+'</h2><p>'+p.intro+'</p>'+p.detail()+'<button class="next"><span>下一组</span><span>'+work[next].title+' →</span></button>';
@@ -109,6 +110,11 @@ function mode(grid){
  $('#desk').setAttribute('aria-pressed',String(!grid));$('#list').setAttribute('aria-pressed',String(grid));
 }
 $('#desk').onclick=()=>mode(false);$('#list').onclick=()=>mode(true);
+$('#year').textContent=new Date().getFullYear();
+$('#surprise').onclick=()=>{
+ const choices=work.map((_,i)=>i).filter(i=>i!==lastWork);
+ show(choices.length ? choices[Math.floor(Math.random()*choices.length)] : 0);
+};
 $('#ideas').onclick=()=>{
  const refs=[
  ['Sergio Ramírez Llamas','https://www.sergio.soy/','用作品拼首页。香卡、盒装和真实插画就足够，保留各自的颜色和形状。'],
